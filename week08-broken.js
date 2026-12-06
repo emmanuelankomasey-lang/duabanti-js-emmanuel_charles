@@ -36,7 +36,7 @@ function hasPassed(score) {
 }
 
 function addBonus(score, bonus) {
-  return score + bonus;
+  return score + Number(bonus);
 }
 
 function shout(name) {

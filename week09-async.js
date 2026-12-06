@@ -2,6 +2,10 @@ async function fetchData(url) {
     try {
         // await is needed because fetch takes time; without it we would have a Promise, not the data.
         const response = await fetch(url);
+        
+        if (response.status === 404) {
+            throw new Error("Resource not found (404)");
+        }
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
