@@ -9,6 +9,9 @@ const students = [
 const PASS_MARK = 50;
 
 function average(scores) {
+  if (scores.length === 0) {
+    return 0;
+  }
   let total = 0;
   for (let i = 0; i < scores.length; i++) {
     total += scores[i];
@@ -39,6 +42,18 @@ function addBonus(score, bonus) {
   return score + Number(bonus);
 }
 
+function convertBonus(text) {
+  const bonus = Number(text);
+  if (
+    (typeof text !== "number" && typeof text !== "string") ||
+    (typeof text === "string" && text.trim() === "") ||
+    !Number.isFinite(bonus)
+  ) {
+    throw new Error(`Bonus must be a number, got: "${text}"`);
+  }
+  return bonus;
+}
+
 function shout(name) {
   name = name || "unknown";
   return name.toUpperCase();
@@ -55,10 +70,19 @@ function report(list) {
   return lines.join("\n");
 }
 
-function typedBonus(bonus){
-  return addBonus(72, bonus);
+function typedBonus(bonus) {
+  return addBonus(72, convertBonus(bonus));
 }
 
-console.log(report(students));
-console.log(`Ama with a ${typedBonus(10)} mark bonus:`, addBonus(72, typedBonus(10)));
+try {
+  console.log(report(students));
+} catch (error) {
+  console.error(`Could not generate report: ${error.message}`);
+}
+
+try {
+  console.log(`Ama with a ${typedBonus("10")} mark bonus:`, addBonus(72, typedBonus("10")));
+} catch (error) {
+  console.error(`Could not convert typed bonus: ${error.message}`);
+}
 console.log("Did 50 pass?", hasPassed(50));

@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { load, need, closeTo } from "./_harness.mjs";
 
 const FILE = "week08-broken.js";
-const NAMES = ["average", "getGrade", "hasPassed", "addBonus", "shout", "report"];
+const NAMES = ["average", "getGrade", "hasPassed", "addBonus", "shout", "report", "convertBonus"];
 
 /** How a value reads in a message: NaN as NaN, text in quotes. */
 const shown = (v) => (typeof v === "number" && Number.isNaN(v) ? "NaN" : JSON.stringify(v));
@@ -98,8 +98,13 @@ describe("Week 8 — Bug hunt (7 bugs)", () => {
   });
 
   test("one function throws a useful error", () => {
-    const { source } = load(FILE, NAMES);
+    const { fns, source } = load(FILE, NAMES);
     assert.match(source, /\bthrow\s+new\s+\w*Error\s*\(/,
       'add one new function that throws, e.g. `throw new Error(`Bonus must be a number, got: "${text}"`)` (lesson 3)');
+    const f = need(fns, "convertBonus", FILE);
+    assert.equal(f("10"), 10);
+    assert.throws(() => f("ten"), {
+      message: 'Bonus must be a number, got: "ten"',
+    });
   });
 });
