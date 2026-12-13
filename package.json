@@ -6,5 +6,8 @@
   "description": "DuabaNti JavaScript programme — weekly assignments",
   "scripts": {
     "check": "echo \"Check one week at a time, e.g.: node --test tests/week02.test.mjs\""
+  },
+  "dependencies": {
+    "chalk": "^6.0.1"
   }
 }
